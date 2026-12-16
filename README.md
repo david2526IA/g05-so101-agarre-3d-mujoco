@@ -1,4 +1,12 @@
-# G05 · Agarre 3D guiado por IA
+# G05 · Agarre y depósito RGB-D con SO-101 en MuJoCo
+
+## Resultados y demostración
+
+**81 de 81 levantamientos individuales**, **15 depósitos en cinco ciclos continuos** y **un rechazo por oclusión antes de mover el brazo**. El error máximo del centro estimado por RGB-D fue de 0,651 mm en el barrido nominal. Estos resultados corresponden a cajas conocidas y a las escenas de simulación documentadas.
+
+[Informe de métricas](publicacion/resultados.md) · [Vídeo del ciclo continuo](evidencia/publicacion/g05-ciclo-continuo.mp4) · [Vídeo con otra disposición](evidencia/publicacion/g05-disposicion-c.mp4) · [Capturas desde RGB-D hasta el depósito](evidencia/rgbd-deposito-continuo/carcasa/flujo.png)
+
+![Altura mínima sostenida en cinco ciclos](evidencia/publicacion/alturas-ciclos.png)
 
 ## Entrega final de simulación · v1.1.0
 

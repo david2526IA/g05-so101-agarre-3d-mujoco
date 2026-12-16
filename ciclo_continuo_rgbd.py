@@ -2,6 +2,9 @@
 import argparse
 import csv
 import json
+from pathlib import Path
+import subprocess
+from contextlib import nullcontext
 from functools import partial
 
 import mujoco as mj
@@ -39,6 +42,9 @@ class Ciclo:
         self.filas = []
         self.capturas = []
         self.render = None
+        self.video = None
+        self.paso_video = 0
+        self.inserto = None
 
     def captura(self, etiqueta):
         self.render.update_scene(self.datos, camera="general")
@@ -47,6 +53,18 @@ class Ciclo:
     def paso(self, fase, pieza, anterior, final, u, contacto):
         self.datos.ctrl[:] = anterior + u*u*(3 - 2*u)*(final - anterior)
         mj.mj_step(self.modelo, self.datos)
+        if self.video is not None:
+            self.paso_video += 1
+            if self.paso_video % 20 == 0:
+                self.render.update_scene(self.datos, camera="general")
+                fotograma = Image.fromarray(self.render.render())
+                dibujo = ImageDraw.Draw(fotograma)
+                dibujo.rectangle((0, 0, 640, 35), fill="#102238")
+                dibujo.text((12, 8), f"G05 | {self.clase} | {fase} | {self.datos.time:.1f} s",
+                            font=self.fuente_video, fill="white")
+                if self.inserto is not None:
+                    fotograma.paste(self.inserto, (440, 280))
+                self.video.stdin.write(fotograma.tobytes())
         pares = {frozenset(self.modelo.geom(g).name for g in (c.geom1, c.geom2))
                  for c in self.datos.contact if c.dist <= 0}
         pads = {frozenset((pieza, f"pad_{s}")) for s in (-1, 1)}
@@ -77,10 +95,13 @@ class Ciclo:
         return tramo
 
     def manipular(self, clase, destino):
+        self.clase = clase
         pieza = NOMBRES[clase]
         self.z_inicial = float(self.datos.body(pieza).xpos[2]) - .001
         observacion = detectar_escena(self.modelo, self.datos, destino, clase, perfil=self.perfil)
         self.capturas.extend(observacion.capturas)
+        if self.video is not None:
+            self.inserto = observacion.capturas[-1][1].resize((192, 126))
         if observacion.agarre is None:
             raise RuntimeError(f"Detección ambigua: {clase}")
         xy, giro, altura, ancho = observacion.agarre
@@ -149,11 +170,23 @@ def guardar(destino, ciclo):
     hoja.save(destino / "flujo.png")
 
 
-def ejecutar(escena, perfil, carpeta):
+def ejecutar(escena, perfil, carpeta, video=None):
     carpeta.mkdir(exist_ok=True, parents=True)
     ciclo = Ciclo(AMPLIADAS[escena], perfil)
-    with mj.Renderer(ciclo.modelo, height=420, width=640) as render, (carpeta/"resumen.csv").open("w") as archivo:
+    proceso = nullcontext()
+    if video is not None:
+        video.parent.mkdir(parents=True, exist_ok=True)
+        proceso = subprocess.Popen(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pixel_format", "rgb24",
+             "-video_size", "640x420", "-framerate", "25", "-i", "-", "-c:v", "libx264",
+             "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(video)],
+            stdin=subprocess.PIPE,
+        )
+        ciclo.fuente_video = ImageFont.truetype("DejaVuSans.ttf", 17)
+    with (proceso as grabador, mj.Renderer(ciclo.modelo, height=420, width=640) as render,
+          (carpeta/"resumen.csv").open("w") as archivo):
         ciclo.render = render
+        ciclo.video = grabador
         tabla = csv.writer(archivo)
         tabla.writerow(["pieza", "estado", "minimo_sostenido_mm", "desplazamiento_deposito_mm",
                         "inicio_s", "fin_s"])
@@ -192,17 +225,22 @@ def ejecutar(escena, perfil, carpeta):
         }, indent=2) + "\n")
         render.update_scene(ciclo.datos, camera="general")
         Image.fromarray(render.render()).save(carpeta / "escena-final.png")
+        if grabador is not None:
+            grabador.stdin.close()
+            if grabador.wait() != 0:
+                raise RuntimeError("Falló la codificación del vídeo")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--escena", choices=AMPLIADAS, default="escena-a")
     parser.add_argument("--perfil", choices=("nominal", "luz", "ruido", "oclusion"), default="nominal")
+    parser.add_argument("--video", type=Path, help="Graba la ejecución en MP4 con FFmpeg")
     args = parser.parse_args()
     base = DESTINO if (args.escena, args.perfil) == ("escena-a", "nominal") else (
         DESTINO.parent / "rgbd-validacion-ampliada" / f"{args.escena}-{args.perfil}"
     )
-    ejecutar(args.escena, args.perfil, base)
+    ejecutar(args.escena, args.perfil, base, args.video)
 
 
 if __name__ == "__main__":
