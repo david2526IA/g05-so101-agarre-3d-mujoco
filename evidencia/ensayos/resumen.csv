@@ -1,0 +1,11 @@
+ensayo,terminacion,subida_max_mm,exito
+control,completado,75.62,True
+bandeja_-20,Contacto · Descenso,0.0,False
+bandeja_+0,Contacto · Descenso,0.0,False
+bandeja_+20,Contacto · Descenso,0.0,False
+carcasa_-20,IK · Aproximacion,0,False
+carcasa_+0,IK · Aproximacion,0,False
+carcasa_+20,IK · Aproximacion,0,False
+bloque_-20,Contacto · Descenso,0.0,False
+bloque_+0,Contacto · Descenso,0.0,False
+bloque_+20,Contacto · Descenso,0.0,False

@@ -1,0 +1,32 @@
+name: Simulación de G05
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    env:
+      MUJOCO_GL: osmesa
+      LP_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libosmesa6 fonts-dejavu-core
+          python -m pip install -r requirements.txt
+      - name: Reproducir el depósito continuo
+        run: python ciclo_continuo_rgbd.py
+      - name: Reproducir el rechazo con oclusión
+        run: python ciclo_continuo_rgbd.py --perfil oclusion
+      - name: Verificar registros y capturas
+        run: python verificar_entrega.py

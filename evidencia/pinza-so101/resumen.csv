@@ -1,0 +1,7 @@
+pieza,montaje,altura_base_m,x_m,y_m,estado,minimo_sostenido_mm,pico_mm,exito
+bandeja,base-baja,0.018,0.071,0.01,IK · Inicio · error de pose 17.0 mm,0.0,0.0,False
+bandeja,pedestal,0.18,0.125,0.01,completado,60.93,64.46,True
+carcasa,base-baja,0.018,0.071,0.01,IK · Inicio · error de pose 27.8 mm,0.0,0.0,False
+carcasa,pedestal,0.18,0.125,0.01,completado,59.91,63.61,True
+bloque,base-baja,0.018,0.071,0.01,IK · Inicio · error de pose 17.0 mm,0.0,0.0,False
+bloque,pedestal,0.18,0.125,0.01,completado,66.96,68.8,True

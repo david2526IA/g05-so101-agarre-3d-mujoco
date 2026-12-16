@@ -1,0 +1,14 @@
+{
+  "folders": [
+    {
+      "name": "Proyecto G05",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.pytest_cache": true
+    }
+  }
+}

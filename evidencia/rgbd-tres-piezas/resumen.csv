@@ -1,0 +1,7 @@
+escena,turno,pieza,presentes,detectadas,estado,minimo_sostenido_mm,pico_mm,exito
+escena-a,1,bandeja,3,3,completado,61.33,65.0,True
+escena-a,2,carcasa,2,2,completado,59.94,63.87,True
+escena-a,3,bloque,1,1,completado,66.71,68.58,True
+escena-b,1,bandeja,3,3,completado,61.2,64.92,True
+escena-b,2,carcasa,2,2,completado,54.5,60.7,True
+escena-b,3,bloque,1,1,completado,66.85,68.72,True

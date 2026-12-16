@@ -1,0 +1,73 @@
+ensayo,terminacion,subida_max_mm,exito,inclinacion_deg,margen_m,apertura_rad
+bandeja-001,IK · Preparacion,0,False,-90,-0.012,0.65
+bandeja-002,IK · Preparacion,0,False,-90,-0.012,1.4
+bandeja-003,IK · Preparacion,0,False,-90,0.012,0.65
+bandeja-004,IK · Preparacion,0,False,-90,0.012,1.4
+bandeja-005,IK · Preparacion,0,False,-55,-0.012,0.65
+bandeja-006,IK · Preparacion,0,False,-55,-0.012,1.4
+bandeja-007,IK · Preparacion,0,False,-55,0.012,0.65
+bandeja-008,IK · Preparacion,0,False,-55,0.012,1.4
+bandeja-009,completado,0.0,False,-30,-0.012,0.65
+bandeja-010,completado,0.0,False,-30,-0.012,1.4
+bandeja-011,Contacto · Entrada inclinada,0.0,False,-30,0.012,0.65
+bandeja-012,Contacto · Entrada inclinada,0.0,False,-30,0.012,1.4
+bandeja-013,IK · Preparacion,0,False,30,-0.012,0.65
+bandeja-014,IK · Preparacion,0,False,30,-0.012,1.4
+bandeja-015,IK · Preparacion,0,False,30,0.012,0.65
+bandeja-016,IK · Preparacion,0,False,30,0.012,1.4
+bandeja-017,IK · Preparacion,0,False,55,-0.012,0.65
+bandeja-018,IK · Preparacion,0,False,55,-0.012,1.4
+bandeja-019,IK · Preparacion,0,False,55,0.012,0.65
+bandeja-020,IK · Preparacion,0,False,55,0.012,1.4
+bandeja-021,IK · Preparacion,0,False,90,-0.012,0.65
+bandeja-022,IK · Preparacion,0,False,90,-0.012,1.4
+bandeja-023,IK · Preparacion,0,False,90,0.012,0.65
+bandeja-024,IK · Preparacion,0,False,90,0.012,1.4
+carcasa-001,IK · Preparacion,0,False,-90,-0.012,0.65
+carcasa-002,IK · Preparacion,0,False,-90,-0.012,1.4
+carcasa-003,IK · Preparacion,0,False,-90,0.012,0.65
+carcasa-004,IK · Preparacion,0,False,-90,0.012,1.4
+carcasa-005,completado,0.0,False,-55,-0.012,0.65
+carcasa-006,completado,0.0,False,-55,-0.012,1.4
+carcasa-007,Contacto · Entrada inclinada,0.0,False,-55,0.012,0.65
+carcasa-008,Contacto · Entrada inclinada,0.0,False,-55,0.012,1.4
+carcasa-009,completado,0.0,False,-30,-0.012,0.65
+carcasa-010,completado,0.0,False,-30,-0.012,1.4
+carcasa-011,Contacto · Entrada inclinada,0.0,False,-30,0.012,0.65
+carcasa-012,Contacto · Entrada inclinada,0.0,False,-30,0.012,1.4
+carcasa-013,IK · Preparacion,0,False,30,-0.012,0.65
+carcasa-014,IK · Preparacion,0,False,30,-0.012,1.4
+carcasa-015,IK · Preparacion,0,False,30,0.012,0.65
+carcasa-016,IK · Preparacion,0,False,30,0.012,1.4
+carcasa-017,IK · Preparacion,0,False,55,-0.012,0.65
+carcasa-018,IK · Preparacion,0,False,55,-0.012,1.4
+carcasa-019,IK · Preparacion,0,False,55,0.012,0.65
+carcasa-020,IK · Preparacion,0,False,55,0.012,1.4
+carcasa-021,IK · Preparacion,0,False,90,-0.012,0.65
+carcasa-022,IK · Preparacion,0,False,90,-0.012,1.4
+carcasa-023,IK · Preparacion,0,False,90,0.012,0.65
+carcasa-024,IK · Preparacion,0,False,90,0.012,1.4
+bloque-001,IK · Preparacion,0,False,-90,-0.012,0.65
+bloque-002,IK · Preparacion,0,False,-90,-0.012,1.4
+bloque-003,IK · Preparacion,0,False,-90,0.012,0.65
+bloque-004,IK · Preparacion,0,False,-90,0.012,1.4
+bloque-005,IK · Preparacion,0,False,-55,-0.012,0.65
+bloque-006,IK · Preparacion,0,False,-55,-0.012,1.4
+bloque-007,IK · Preparacion,0,False,-55,0.012,0.65
+bloque-008,IK · Preparacion,0,False,-55,0.012,1.4
+bloque-009,completado,0.0,False,-30,-0.012,0.65
+bloque-010,completado,0.0,False,-30,-0.012,1.4
+bloque-011,Contacto · Entrada inclinada,0.0,False,-30,0.012,0.65
+bloque-012,Contacto · Entrada inclinada,0.0,False,-30,0.012,1.4
+bloque-013,IK · Preparacion,0,False,30,-0.012,0.65
+bloque-014,IK · Preparacion,0,False,30,-0.012,1.4
+bloque-015,IK · Preparacion,0,False,30,0.012,0.65
+bloque-016,IK · Preparacion,0,False,30,0.012,1.4
+bloque-017,IK · Preparacion,0,False,55,-0.012,0.65
+bloque-018,IK · Preparacion,0,False,55,-0.012,1.4
+bloque-019,IK · Preparacion,0,False,55,0.012,0.65
+bloque-020,IK · Preparacion,0,False,55,0.012,1.4
+bloque-021,IK · Preparacion,0,False,90,-0.012,0.65
+bloque-022,IK · Preparacion,0,False,90,-0.012,1.4
+bloque-023,IK · Preparacion,0,False,90,0.012,0.65
+bloque-024,IK · Preparacion,0,False,90,0.012,1.4

@@ -1,0 +1,6 @@
+mujoco==3.5.0
+numpy==2.2.6
+scipy==1.15.3
+Pillow==11.3.0
+PyOpenGL==3.1.10
+matplotlib==3.10.3
